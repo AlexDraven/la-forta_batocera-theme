@@ -57,9 +57,24 @@
       <maxLogoCount>5</maxLogoCount>
       <systemInfoDelay>300</systemInfoDelay>
       <zIndex>40</zIndex>
+      <!-- El carrusel usa un solo tema para todas las entradas: el nombre
+           tiene que ser dinámico ({...}) y no una variable fija (${...}) -->
+      <itemTemplate>
+        <text name="nombre">
+          <pos>0 0</pos>
+          <size>1 1</size>
+          <text>{system:fullName}</text>
+          <forceUppercase>true</forceUppercase>
+          <alignment>center</alignment>
+          <verticalAlignment>center</verticalAlignment>
+          <fontPath>${titulos}</fontPath>
+          <fontSize>0.045</fontSize>
+          <lineSpacing>1.1</lineSpacing>
+          <color>${texto}</color>
+        </text>
+      </itemTemplate>
     </carousel>
     <text name="logoText">
-      <text>${system.fullName}</text>
       <fontPath>${titulos}</fontPath>
       <fontSize>0.045</fontSize>
       <lineSpacing>1.1</lineSpacing>
@@ -86,7 +101,6 @@
       <zIndex>0</zIndex>
     </image>
     <text name="logoText">
-      <text>${system.fullName}</text>
       <pos>0.03 0.02</pos>
       <size>0.78 0.08</size>
       <alignment>left</alignment>
