@@ -10,7 +10,7 @@ Copiar esta carpeta a `/userdata/themes/` y elegir el tema en los ajustes de int
 ## Estructura
 
 - `theme.xml`: diseño, colores y tipografías (los colores están en `<variables>`).
-- `art/`: fondos de 1280x720, generados.
+- `art/`: fondos de 1920x1080, generados.
 - `fonts/`: Cinzel y Nunito Sans, con licencia SIL OFL.
 - `splash/`: video e imagen de arranque, generados con `tools/build_splash.py` (requiere ffmpeg). El video va en `/userdata/splash/`.
 - `tools/build_art.py`: regenera `art/` desde `tools/fuentes/`. Requiere Pillow.
