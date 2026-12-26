@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pantalla de carga de la interfaz ("Cargando tema...") -->
+<theme>
+  <formatVersion>7</formatVersion>
+  <view name="splash">
+    <splash name="splash">
+      <backgroundColor>0A0A0FFF</backgroundColor>
+    </splash>
+    <image name="background">
+      <pos>0.5 0.5</pos>
+      <origin>0.5 0.5</origin>
+      <minSize>1 1</minSize>
+      <path>./art/cargando.png</path>
+      <linearSmooth>true</linearSmooth>
+    </image>
+    <text name="label">
+      <pos>0 0.845</pos>
+      <size>1 0.04</size>
+      <alignment>center</alignment>
+      <fontPath>./fonts/NunitoSans-SemiBold.ttf</fontPath>
+      <fontSize>0.032</fontSize>
+      <color>B4B4C4FF</color>
+    </text>
+    <image name="progressbar">
+      <origin>0 0</origin>
+      <pos>0.3 0.91</pos>
+      <size>0.4 0.014</size>
+      <color>2A2A3CFF</color>
+      <colorEnd>2A2A3CFF</colorEnd>
+      <roundCorners>0.005</roundCorners>
+    </image>
+    <image name="progressbar:active">
+      <color>DC2626FF</color>
+      <colorEnd>2563EBFF</colorEnd>
+      <gradientType>horizontal</gradientType>
+    </image>
+  </view>
+</theme>

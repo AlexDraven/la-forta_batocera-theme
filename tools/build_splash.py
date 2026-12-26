@@ -97,5 +97,6 @@ fija = resplandor()
 for c in (izq, der, dado):
     pegar(fija, c, (LX, LY))
 pegar(fija, nombre)
+fija.save(ROOT / "art/cargando.png", optimize=True)  # fondo de splash.xml
 pegar(fija, carga)
 fija.save(OUT / "boot-logo.png", optimize=True)
