@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- La Forta: tema de Batocera creado por Arcade Fighters para La Fortaleza (Rosario) -->
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <variables>
+    <rojo>DC2626</rojo>
+    <azul>2563EB</azul>
+    <dorado>D4A841</dorado>
+    <fondo>0A0A0F</fondo>
+    <superficie>141420</superficie>
+    <texto>F4F4F8</texto>
+    <suave>B4B4C4</suave>
+    <titulos>./fonts/Cinzel-Bold.ttf</titulos>
+    <cuerpo>./fonts/NunitoSans-SemiBold.ttf</cuerpo>
+  </variables>
+
+  <!-- Reloj arriba a la derecha, para no tapar el crédito -->
+  <view name="screen">
+    <text name="clock">
+      <pos>0.885 0.012</pos>
+      <size>0.075 0.035</size>
+      <horizontalAlignment>right</horizontalAlignment>
+      <verticalAlignment>center</verticalAlignment>
+      <color>${suave}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.028</fontSize>
+    </text>
+  </view>
+
+  <view name="system, basic, detailed, video, grid">
+    <helpsystem name="help">
+      <pos>0.03 0.94</pos>
+      <textColor>${suave}</textColor>
+      <iconColor>${suave}</iconColor>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.028</fontSize>
+    </helpsystem>
+  </view>
+
+  <!-- Selección de consola -->
+  <view name="system">
+    <image name="staticBackground">
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <path>./art/fondo-sistemas.png</path>
+      <zIndex>0</zIndex>
+    </image>
+    <carousel name="systemcarousel">
+      <type>vertical</type>
+      <pos>0.47 0.19</pos>
+      <size>0.50 0.63</size>
+      <color>00000000</color>
+      <logoSize>0.40 0.12</logoSize>
+      <logoScale>1.2</logoScale>
+      <logoAlignment>center</logoAlignment>
+      <maxLogoCount>5</maxLogoCount>
+      <systemInfoDelay>300</systemInfoDelay>
+      <zIndex>40</zIndex>
+    </carousel>
+    <text name="logoText">
+      <text>${system.fullName}</text>
+      <fontPath>${titulos}</fontPath>
+      <fontSize>0.045</fontSize>
+      <lineSpacing>1.1</lineSpacing>
+      <color>${texto}</color>
+    </text>
+    <text name="systemInfo">
+      <pos>0.47 0.84</pos>
+      <size>0.50 0.06</size>
+      <alignment>center</alignment>
+      <backgroundColor>00000000</backgroundColor>
+      <color>${dorado}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.034</fontSize>
+      <zIndex>50</zIndex>
+    </text>
+  </view>
+
+  <!-- Elementos comunes a las listas de juegos -->
+  <view name="basic, detailed, video, grid">
+    <image name="background">
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <path>./art/fondo-juegos.png</path>
+      <zIndex>0</zIndex>
+    </image>
+    <text name="logoText">
+      <text>${system.fullName}</text>
+      <pos>0.03 0.02</pos>
+      <size>0.78 0.08</size>
+      <alignment>left</alignment>
+      <fontPath>${titulos}</fontPath>
+      <fontSize>0.05</fontSize>
+      <color>${texto}</color>
+      <zIndex>50</zIndex>
+    </text>
+    <text name="md_lbl_rating, md_lbl_releasedate, md_lbl_developer, md_lbl_publisher, md_lbl_genre, md_lbl_players, md_lbl_lastplayed, md_lbl_playcount, md_lbl_gametime, md_developer, md_publisher, md_playcount, md_gametime">
+      <visible>false</visible>
+    </text>
+    <datetime name="md_lastplayed">
+      <visible>false</visible>
+    </datetime>
+    <rating name="md_rating">
+      <visible>false</visible>
+    </rating>
+  </view>
+
+  <view name="basic, detailed, video">
+    <textlist name="gamelist">
+      <pos>0.03 0.16</pos>
+      <size>0.50 0.75</size>
+      <alignment>left</alignment>
+      <horizontalMargin>0.012</horizontalMargin>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.038</fontSize>
+      <lineSpacing>1.75</lineSpacing>
+      <primaryColor>${texto}</primaryColor>
+      <secondaryColor>${dorado}</secondaryColor>
+      <selectedColor>FFFFFF</selectedColor>
+      <selectorColor>${rojo}</selectorColor>
+      <selectorColorEnd>${azul}</selectorColorEnd>
+      <selectorGradientType>horizontal</selectorGradientType>
+      <zIndex>20</zIndex>
+    </textlist>
+  </view>
+
+  <!-- Vista sin datos: Fortalium acompaña la lista -->
+  <view name="basic">
+    <image name="fortalium" extra="true">
+      <origin>0.5 0.5</origin>
+      <pos>0.765 0.53</pos>
+      <maxSize>0.38 0.65</maxSize>
+      <path>./art/fortalium-tomando.png</path>
+      <zIndex>10</zIndex>
+    </image>
+  </view>
+
+  <view name="detailed, video">
+    <image name="md_image">
+      <origin>0.5 0.5</origin>
+      <pos>0.765 0.39</pos>
+      <maxSize>0.38 0.44</maxSize>
+      <default>./art/sin-imagen.png</default>
+      <zIndex>30</zIndex>
+    </image>
+    <text name="md_players">
+      <pos>0.575 0.64</pos>
+      <size>0.08 0.045</size>
+      <alignment>left</alignment>
+      <color>${dorado}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.03</fontSize>
+      <zIndex>40</zIndex>
+    </text>
+    <datetime name="md_releasedate">
+      <pos>0.655 0.64</pos>
+      <size>0.08 0.045</size>
+      <alignment>left</alignment>
+      <format>%Y</format>
+      <color>${dorado}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.03</fontSize>
+      <zIndex>40</zIndex>
+    </datetime>
+    <text name="md_genre">
+      <pos>0.735 0.64</pos>
+      <size>0.225 0.045</size>
+      <alignment>right</alignment>
+      <color>${dorado}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.03</fontSize>
+      <zIndex>40</zIndex>
+    </text>
+    <text name="md_description">
+      <pos>0.575 0.70</pos>
+      <size>0.385 0.20</size>
+      <color>${suave}</color>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.028</fontSize>
+      <zIndex>40</zIndex>
+    </text>
+  </view>
+
+  <view name="grid">
+    <image name="md_image">
+      <visible>false</visible>
+    </image>
+    <text name="md_players, md_genre, md_description">
+      <visible>false</visible>
+    </text>
+    <datetime name="md_releasedate">
+      <visible>false</visible>
+    </datetime>
+    <imagegrid name="gamegrid">
+      <pos>0.03 0.15</pos>
+      <size>0.94 0.77</size>
+      <margin>0.012 0.02</margin>
+      <autoLayout>5 2</autoLayout>
+      <autoLayoutSelectedZoom>1.06</autoLayoutSelectedZoom>
+      <imageSource>image</imageSource>
+      <gameImage>./art/sin-imagen.png</gameImage>
+      <zIndex>20</zIndex>
+    </imagegrid>
+    <gridtile name="default">
+      <padding>10 10</padding>
+      <backgroundColor>${superficie}</backgroundColor>
+      <imageColor>FFFFFFC0</imageColor>
+    </gridtile>
+    <gridtile name="selected">
+      <backgroundColor>${azul}</backgroundColor>
+      <imageColor>FFFFFFFF</imageColor>
+    </gridtile>
+    <text name="gridtile">
+      <size>1 0.16</size>
+      <alignment>center</alignment>
+      <color>${suave}</color>
+      <backgroundColor>${fondo}C0</backgroundColor>
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.026</fontSize>
+    </text>
+    <text name="gridtile_selected">
+      <color>FFFFFF</color>
+      <backgroundColor>${rojo}</backgroundColor>
+    </text>
+  </view>
+
+  <!-- Menús -->
+  <view name="menu">
+    <menuBackground name="menubg">
+      <color>${superficie}F5</color>
+    </menuBackground>
+    <menuText name="menutitle">
+      <fontPath>${titulos}</fontPath>
+      <fontSize>0.05</fontSize>
+      <color>${texto}</color>
+    </menuText>
+    <menuText name="menutext">
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.038</fontSize>
+      <color>${texto}</color>
+      <selectedColor>FFFFFF</selectedColor>
+      <selectorColor>${azul}</selectorColor>
+      <selectorColorEnd>${azul}</selectorColorEnd>
+      <separatorColor>2A2A3C</separatorColor>
+    </menuText>
+    <menuText name="menufooter">
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.026</fontSize>
+      <color>${suave}</color>
+    </menuText>
+    <menuTextSmall name="menutextsmall">
+      <fontPath>${cuerpo}</fontPath>
+      <fontSize>0.028</fontSize>
+      <color>${suave}</color>
+    </menuTextSmall>
+  </view>
+</theme>
